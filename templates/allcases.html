@@ -1,0 +1,56 @@
+{% extends 'law_base.html' %}
+
+{% block content %}
+<div class="container">
+  <div class="jumbotron">
+    <div class="row mb-5">
+      <div class="col-md-12">
+        <div class="card card-body bg-white shadow-sm">
+          <h2 class="text-center text-primary">Cases We Undertake</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-body bg-white shadow-sm">
+
+          {% for case in cases %}
+            {% if forloop.first or forloop.counter0|divisibleby:3 %}
+            <div class="row">
+            {% endif %}
+
+              <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                  {% if case.case_image %}
+                  <img src="{{ case.case_image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+                  {% else %}
+                  <div class="text-center text-muted d-flex align-items-center justify-content-center" style="height:200px; background:#f0f0f0;">
+                    No Image
+                  </div>
+                  {% endif %}
+                  <div class="card-body">
+                    <h5 class="card-title">{{ case.case_title }}</h5>
+                    <p class="card-text">{{ case.case_description|truncatewords:20 }}</p>
+                  </div>
+                </div>
+              </div>
+
+            {% if forloop.counter|divisibleby:3 or forloop.last %}
+            </div>
+            {% endif %}
+          {% endfor %}
+          <div class="text-center mt-4">
+            <div class="d-flex justify-content-center gap-3">
+              <a href="{% url 'lawfirm-enquiry' %}" class="btn btn-primary">Make an Enquiry</a>
+              <a href="{% url 'lawfirm-appointment' %}" class="btn btn-outline-primary">Book an Appointment</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

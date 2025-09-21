@@ -1,0 +1,74 @@
+{% extends 'ase.html' %}
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <h2>User Profile</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-body">
+                    <p><strong>USERNAME:</strong> {{ user.username }}</p>
+                    <p><strong>MAIL-ID:</strong> {{ user.email }}</p>
+                    <p><strong>PHONE:</strong> {{ user.userprofile.phone }}</p>
+                    <p><strong>ADDRESS:</strong> {{ user.userprofile.address }}</p>
+                    <p><strong>STREET:</strong> {{ user.userprofile.street }}</p>
+                    <p><strong>CITY:</strong> {{ user.userprofile.city }}</p>
+                    <p><strong>STATE:</strong> {{ user.userprofile.state }}</p>
+                    <p><strong>ZIP CODE:</strong> {{ user.userprofile.zipcode }}</p>
+                    <a href="{% url 'update' %}" class="btn btn-success">Update</a>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-body">
+                    {% if user.userprofile.profile_pic %}
+                        <img src="{{ user.userprofile.profile_pic.url }}" alt="Profile Picture"
+                             style="width:200px; height:200px; border-radius:50%;">
+                    {% else %}
+                        <p>No profile picture uploaded.</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Appointments Section -->
+        <div class="mt-5">
+            <h4 class="text-primary">My Appointments</h4>
+            {% if user_appointments %}
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Case Type</th>
+                        <th>Description</th>
+                        <th>Court</th>
+                        <th>Lawyer</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in user_appointments %}
+                    <tr>
+                        <td>{{ a.id }}</td>
+                        <td>{{ a.case_type }}</td>
+                        <td>{{ a.description }}</td>
+                        <td>{{ a.court_name }}</td>
+                        <td>{{ a.advocate.name }}</td>
+                        <td>{{ a.booked_on|date:"Y-m-d" }}</td>
+                        <td>{{ a.booked_on|time:"H:i" }}</td>
+                        <td>{{ a.fee }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-muted">No appointments found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

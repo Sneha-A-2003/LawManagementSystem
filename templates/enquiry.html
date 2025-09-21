@@ -1,0 +1,27 @@
+{% extends 'law_base.html' %}
+{% load crispy_forms_tags %}  {# Load Crispy template tags #}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="jumbotron p-4 bg-light rounded shadow-sm">
+
+    <h2 class="text-center text-primary mb-4">Enquiry Form</h2>
+
+    {% if success %}
+      <div class="alert alert-success text-center">
+        Your enquiry has been submitted successfully! Wait for callback from our Team.
+      </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="px-3">
+      {% csrf_token %}
+      {{ form|crispy }} 
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success px-5">Submit</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

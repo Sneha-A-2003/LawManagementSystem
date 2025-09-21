@@ -1,0 +1,49 @@
+{% extends 'law_base.html' %}
+
+{% block content %}
+<div class="container">
+  <div class="jumbotron">
+    <div class="row mb-5">
+      <div class="col-md-12">
+        <div class="card card-body bg-white shadow-sm">
+          <h2 class="fw-bold text-center">Guiding You to Law</h2>
+          <p class="lead text-muted text-center">with clarity and strength...</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-body bg-white shadow-sm">
+          <h4 class="text-primary mb-4">Cases We Undertake</h4>
+
+          <div class="row">
+            {% for case in sample %}
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm">
+                {% if case.case_image %}
+                <img src="{{ case.case_image.url }}" style="height:180px; object-fit:cover;" alt="{{ case.case_title }}">
+                {% else %}
+                <div class="text-muted d-flex align-items-center justify-content-center" style="height:180px; background:#f0f0f0;">
+                  No Image
+                </div>
+                {% endif %}
+                <div class="card-body">
+                  <h5 class="card-title">{{ case.case_title }}</h5>
+                  <p class="card-text">{{ case.case_description }}</p>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="{% url 'lawfirm-allcases' %}" class="btn btn-outline-primary">Know more &raquo;</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

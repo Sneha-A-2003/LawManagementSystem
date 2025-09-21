@@ -1,0 +1,74 @@
+{% extends 'ase.html' %} {% block content %}
+
+<!-- Container -->
+<div class="container mt-4">
+  <!-- Greeting -->
+  <div class="jumbotron text-center bg-light p-4 shadow-sm rounded">
+    <h2>Welcome, {{ user.username }} 👋</h2>
+    <p class="lead">
+      Manage your profile, check appointments, or explore law firm details.
+    </p>
+  </div>
+
+  <!-- Quick Action Cards -->
+  <div class="row mt-4">
+    <!-- Profile Card -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">👤 Profile</h5>
+          <p class="card-text">
+            View or update your personal details and check appointments.
+          </p>
+          <a href="{% url 'profile' %}" class="btn btn-primary"
+            >Go to Profile</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Law Firm Card -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">⚖️ Law Firm</h5>
+          <p class="card-text">
+            Explore cases, make enquiries, and book appointments with advocates.
+          </p>
+          <a href="{% url 'lawfirm-home' %}" class="btn btn-success"
+            >Visit Law Firm</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointments Card -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">📅 Appointments</h5>
+          <p class="card-text">Schedule a new appointment with an advocate.</p>
+          <a href="{% url 'lawfirm-appointment' %}" class="btn btn-info"
+            >Book an Appointments</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Latest Updates Section -->
+  <div class="mt-5">
+    <h4>Latest Updates</h4>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">⚡ New advocate profiles have been added.</li>
+      <li class="list-group-item">
+        📌 Appointment notifications are now sent via email.
+      </li>
+      <li class="list-group-item">
+        📰 Stay tuned for more law-related updates here.
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
